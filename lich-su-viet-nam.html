@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đốt Tre Nghìn Năm — Toàn cảnh lịch sử Việt Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3ECDD; --bg-alt:#E8DBC0; --surface:#FBF6EA;
+    --text:#1C120E; --text-muted:#6B5642; --line:#D9C29D;
+    --accent:#A6231D; --accent-2:#C4372F;
+    --teal:#8C6A22; --teal-bg:#F1EADB; --mustard:#C9971E;
+    --invert-bg:#1C120E; --invert-text:#F3ECDD; --invert-muted:#C9B79C;
+    color-scheme: light;
+  }
+  html[data-theme="dark"]{
+    --bg:#140D0A; --bg-alt:#1C1310; --surface:#221712;
+    --text:#F1E4D2; --text-muted:#B39A80; --line:#3D2C20;
+    --accent:#E2554A; --accent-2:#EC7A6C;
+    --teal:#D8B968; --teal-bg:#231E14; --mustard:#E3BC55;
+    --invert-bg:#0E0906; --invert-text:#F3ECDD; --invert-muted:#C2A98D;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--text); font-family:'Source Serif 4', serif; line-height:1.65; overflow-x:hidden; transition:background .35s, color .35s; }
+  .label{ font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; color:var(--accent); font-weight:600; }
+  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
+  a{ color:inherit; }
+
+  .progress{ position:fixed; top:0; left:0; height:3px; width:0%; background:var(--accent); z-index:999; transition:width .08s linear; }
+
+  .topnav{ position:sticky; top:0; z-index:100; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:14px 0; }
+  .topnav .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .brand{ font-family:'IBM Plex Mono', monospace; font-size:.78rem; letter-spacing:.08em; font-weight:600; white-space:nowrap; }
+  .brand span{ color:var(--accent); }
+  .navtools{ display:flex; gap:8px; }
+  .navbtn{ font-family:'IBM Plex Mono', monospace; font-size:.66rem; background:transparent; border:1px solid var(--line); color:var(--text); padding:7px 11px; cursor:pointer; transition:all .2s; white-space:nowrap; }
+  .navbtn:hover{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .navbtn.playing{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .navbtn.playing span.note{ display:inline-block; animation:notePulse 1s ease-in-out infinite; }
+  @keyframes notePulse{ 0%,100%{ opacity:1; } 50%{ opacity:.4; } }
+  .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--invert-bg); color:var(--invert-text); font-family:'IBM Plex Mono', monospace; font-size:.75rem; padding:10px 18px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:998; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- HERO with Đông Sơn drum motif ---------- */
+  .hero{ position:relative; padding:70px 0 20px; border-bottom:1px solid var(--line); overflow:hidden; text-align:center; }
+  .hero .label{ margin-bottom:16px; display:block; }
+  h1.hero-title{ font-family:'Fraunces', serif; font-weight:700; font-size:clamp(2.3rem,6vw,4.2rem); line-height:1.05; letter-spacing:-.01em; }
+  h1.hero-title em{ font-style:italic; font-weight:400; color:var(--accent); }
+  .hero-sub{ margin:18px auto 0; font-size:1.04rem; color:var(--text-muted); max-width:600px; }
+
+  .drum-motif{ max-width:280px; margin:34px auto 0; }
+  .drum-motif svg{ width:100%; height:auto; display:block; }
+  .drum-ring{ fill:none; stroke:var(--accent); stroke-width:1.6; opacity:0; }
+  .drum-ring.draw{ animation:ringIn .9s ease-out forwards; }
+  .drum-ring:nth-child(1){ animation-delay:.1s; }
+  .drum-ring:nth-child(2){ animation-delay:.25s; }
+  .drum-ring:nth-child(3){ animation-delay:.4s; }
+  .drum-ring:nth-child(4){ animation-delay:.55s; }
+  .drum-star{ fill:var(--mustard); opacity:0; animation:ringIn .6s ease-out forwards; animation-delay:.75s; }
+  .drum-tick{ stroke:var(--accent-2); stroke-width:1.4; opacity:0; animation:ringIn .4s ease-out forwards; }
+  @keyframes ringIn{ from{ opacity:0; transform:scale(.85); transform-box:fill-box; transform-origin:center; } to{ opacity:1; transform:scale(1); transform-box:fill-box; transform-origin:center; } }
+
+  .meander{ height:14px; margin:0 auto; max-width:920px; opacity:.55; }
+  .meander svg{ width:100%; height:100%; display:block; }
+  .meander path{ stroke:var(--accent); stroke-width:1.4; fill:none; }
+
+  /* ---------- STAT BAR ---------- */
+  .statbar{ background:var(--invert-bg); color:var(--invert-text); padding:38px 0; }
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .stat{ border-left:1px solid rgba(243,236,221,.25); padding-left:18px; }
+  .stat .num{ font-family:'Fraunces', serif; font-weight:700; font-size:2.1rem; line-height:1; color:var(--mustard); }
+  .stat .cap{ margin-top:6px; font-size:.8rem; color:var(--invert-muted); }
+
+  /* ---------- INTRO TEXT ---------- */
+  .intro{ padding:50px 0 10px; }
+  .intro p{ max-width:680px; margin:0 auto; text-align:center; color:var(--text-muted); font-size:1rem; }
+  .intro .story-text{ font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:1.15rem; color:var(--text); margin-bottom:16px; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-section{ padding:50px 0 80px; }
+  .era-timeline{ max-width:800px; margin:40px auto 0; position:relative; }
+  .era-row{ display:flex; gap:22px; }
+  .era-marker{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; padding-top:8px; width:16px; }
+  .era-dot{ width:14px; height:14px; border-radius:50%; border:2px solid var(--text-muted); background:var(--surface); flex:0 0 auto; }
+  .era-dot.done{ border-color:var(--accent); background:var(--accent); }
+  .era-line{ flex:1; width:2px; background:var(--line); margin-top:4px; min-height:100%; }
+  .era-card{ flex:1; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:26px 28px; margin-bottom:34px; transition:border-color .25s, box-shadow .25s; }
+  .era-card:hover{ border-color:var(--accent); box-shadow:0 16px 30px -22px rgba(0,0,0,.35); }
+  .era-period{ font-family:'IBM Plex Mono', monospace; font-size:.72rem; color:var(--text-muted); letter-spacing:.04em; margin-bottom:6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .era-badge{ font-family:'IBM Plex Mono', monospace; font-size:.6rem; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:20px; }
+  .era-badge.done{ background:var(--teal-bg); color:var(--teal); border:1px solid rgba(140,106,34,.3); }
+  .era-badge.soon{ background:transparent; color:var(--text-muted); border:1px solid var(--line); }
+  .era-card h2{ font-family:'Fraunces', serif; font-weight:700; font-size:1.35rem; margin-bottom:10px; line-height:1.3; }
+  .era-card p.era-desc{ color:var(--text-muted); font-size:.94rem; margin-bottom:14px; }
+  .era-highlight{ background:linear-gradient(180deg, rgba(166,35,29,.08), rgba(166,35,29,.02)); border-left:3px solid var(--mustard); padding:12px 16px; border-radius:2px; margin-bottom:14px; }
+  .era-highlight-label{ font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mustard); font-weight:700; margin-bottom:5px; display:block; }
+  .era-highlight p{ margin:0; font-size:.88rem; color:var(--text); }
+  .era-cta{ display:flex; gap:10px; flex-wrap:wrap; }
+  .era-cta a{ font-family:'IBM Plex Mono', monospace; font-size:.72rem; font-weight:600; text-decoration:none; background:var(--accent); color:#fff; padding:7px 14px; border-radius:4px; transition:background .2s; }
+  .era-cta a:hover{ background:var(--accent-2); }
+
+  footer{ background:var(--invert-bg); color:var(--invert-muted); text-align:center; padding:44px 20px; }
+  footer .mark{ color:var(--mustard); font-family:'Fraunces', serif; font-size:1.15rem; font-style:italic; margin-bottom:8px; }
+  footer .sub{ font-size:.82rem; }
+
+  audio{ display:none; }
+
+  @media (max-width:760px){
+    .stat-grid{ grid-template-columns:repeat(2,1fr); row-gap:22px; }
+    .era-row{ gap:12px; }
+    .era-card{ padding:20px 18px; }
+  }
+  @media print{
+    .topnav,.progress,.toast{ display:none !important; }
+    .reveal{ opacity:1 !important; transform:none !important; }
+    .statbar{ background:#111 !important; color:#fff !important; -webkit-print-color-adjust:exact; }
+  }
+  @media (prefers-reduced-motion: reduce){ .reveal{ transition:none; opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand">SỬ VIỆT · <span>ĐỐT TRE NGHÌN NĂM</span></div>
+    <div class="navtools">
+      <button class="navbtn" id="musicToggle">♪ Nhạc</button>
+      <button class="navbtn" id="darkToggle">🌙 Dark</button>
+      <button class="navbtn" id="printBtn">⎙ In / PDF</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="label">Một dòng chảy · Sáu chương đã kể · Còn tiếp</span>
+    <h1 class="hero-title">Đốt Tre <em>Nghìn Năm</em></h1>
+    <p class="hero-sub">Toàn cảnh lịch sử Việt Nam, từ thuở hồng hoang chưa có chữ viết đến buổi đầu
+    tự chủ dựng nền Đại Cồ Việt — mỗi giai đoạn là một đốt tre nối liền, vươn thẳng qua nghìn năm biến
+    động.</p>
+  </div>
+  <div class="drum-motif reveal">
+    <svg viewBox="0 0 200 200">
+      <circle class="drum-ring draw" cx="100" cy="100" r="92"/>
+      <circle class="drum-ring draw" cx="100" cy="100" r="72"/>
+      <circle class="drum-ring draw" cx="100" cy="100" r="52"/>
+      <circle class="drum-ring draw" cx="100" cy="100" r="32"/>
+      <g class="drum-tick">
+        <line x1="100" y1="8" x2="100" y2="20"/><line x1="100" y1="180" x2="100" y2="192"/>
+        <line x1="8" y1="100" x2="20" y2="100"/><line x1="180" y1="100" x2="192" y2="100"/>
+        <line x1="35" y1="35" x2="44" y2="44"/><line x1="165" y1="35" x2="156" y2="44"/>
+        <line x1="35" y1="165" x2="44" y2="156"/><line x1="165" y1="165" x2="156" y2="156"/>
+      </g>
+      <g class="drum-star">
+        <path d="M100,68 L107,92 L132,92 L112,107 L119,131 L100,116 L81,131 L88,107 L68,92 L93,92 Z"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="meander" aria-hidden="true">
+  <svg viewBox="0 0 920 14" preserveAspectRatio="none">
+    <path d="M0,7 L20,7 L20,2 L40,2 L40,12 L60,12 L60,7 L80,7 L80,2 L100,2 L100,12 L120,12 L120,7
+      L140,7 L140,2 L160,2 L160,12 L180,12 L180,7 L200,7 L200,2 L220,2 L220,12 L240,12 L240,7
+      L260,7 L260,2 L280,2 L280,12 L300,12 L300,7 L320,7 L320,2 L340,2 L340,12 L360,12 L360,7
+      L380,7 L380,2 L400,2 L400,12 L420,12 L420,7 L440,7 L440,2 L460,2 L460,12 L480,12 L480,7
+      L500,7 L500,2 L520,2 L520,12 L540,12 L540,7 L560,7 L560,2 L580,2 L580,12 L600,12 L600,7
+      L620,7 L620,2 L640,2 L640,12 L660,12 L660,7 L680,7 L680,2 L700,2 L700,12 L720,12 L720,7
+      L740,7 L740,2 L760,2 L760,12 L780,12 L780,7 L800,7 L800,2 L820,2 L820,12 L840,12 L840,7
+      L860,7 L860,2 L880,2 L880,12 L900,12 L900,7 L920,7"/>
+  </svg>
+</div>
+
+<section class="statbar">
+  <div class="wrap reveal">
+    <div class="stat-grid">
+      <div class="stat"><div class="num">~4000+</div><div class="cap">Năm lịch sử, từ Hồng Bàng đến nay</div></div>
+      <div class="stat"><div class="num">15</div><div class="cap">Giai đoạn trong dòng thời gian tổng quan</div></div>
+      <div class="stat"><div class="num">7</div><div class="cap">Chương chuyên sâu đã hoàn thành</div></div>
+      <div class="stat"><div class="num">1225</div><div class="cap">Mốc gần nhất đã kể — cuối triều Lý</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap reveal">
+    <p class="story-text">"Có gốc mới có ngọn, có nguồn mới có sông."</p>
+    <p>Trang này là dòng thời gian tổng quan — điểm khởi đầu để đi vào từng câu chuyện. Sáu giai đoạn
+    đầu tiên (đánh dấu <span style="color:var(--teal); font-weight:600;">✓ Đã có chương</span>) đã được
+    kể chi tiết thành các chương riêng, có phân biệt rõ đâu là sử liệu, đâu là truyền thuyết. Các giai
+    đoạn còn lại đang chờ được viết tiếp.</p>
+  </div>
+</section>
+
+<section class="timeline-section">
+  <div class="wrap">
+    <div class="era-timeline">
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot done"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">Khoảng 2879 TCN – 208 TCN <span class="era-badge done">✓ Đã có chương</span></div>
+          <h2>Thời đại Hồng Bàng · Văn Lang – Âu Lạc</h2>
+          <p class="era-desc">Theo truyền thuyết và thư tịch cổ, các Vua Hùng lập nên nhà nước Văn Lang
+          — nhà nước sơ khai đầu tiên của người Việt, đặt nền móng cho ý niệm "nước" và "dân tộc". Văn
+          hóa Đông Sơn với trống đồng trở thành biểu tượng cho một nền văn minh nông nghiệp lúa nước đã
+          đạt trình độ tổ chức xã hội và luyện kim đáng kể.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Truyền thuyết Lạc Long Quân – Âu Cơ và "bọc trăm trứng" trở thành cội rễ tinh thần của
+            khái niệm "đồng bào" — một ý niệm cố kết dân tộc tồn tại xuyên suốt hơn bốn nghìn năm sau đó.</p>
+          </div>
+          <div class="era-cta">
+            <a href="chuong1-tien-su.html">📖 Chương I — Thời tiền sử</a>
+            <a href="chuong2-van-lang-au-lac.html">📖 Chương II — Văn Lang, Âu Lạc</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot done"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">207 TCN – 40 SCN <span class="era-badge done">✓ Đã có chương</span></div>
+          <h2>Âu Lạc mất nước · Bắc thuộc lần thứ nhất</h2>
+          <p class="era-desc">An Dương Vương thống nhất Âu Việt và Lạc Việt, xây thành Cổ Loa kiên cố.
+          Nhưng mối tình Mỵ Châu – Trọng Thủy và bí mật nỏ thần bị tiết lộ đã dẫn đến sự sụp đổ trước
+          Triệu Đà. Sau đó, nước Nam Việt của họ Triệu tồn tại độc lập một thời gian trước khi bị nhà
+          Hán thôn tính năm 111 TCN, mở đầu hơn một nghìn năm Bắc thuộc.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Sự sụp đổ của Cổ Loa (208 TCN) trở thành bài học lịch sử kinh điển về cảnh giác và lòng
+            tin đặt sai chỗ — lời cảnh tỉnh muôn đời cho vận mệnh quốc gia.</p>
+          </div>
+          <div class="era-cta">
+            <a href="chuong2-van-lang-au-lac.html">📖 Chương II — Cổ Loa, Triệu Đà</a>
+            <a href="chuong3-bac-thuoc-1.html">📖 Chương III — Bắc thuộc lần I</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot done"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">40 – 43 SCN, trong lòng Bắc thuộc lần II <span class="era-badge done">✓ Đã có chương</span></div>
+          <h2>Khởi nghĩa Hai Bà Trưng</h2>
+          <p class="era-desc">Trưng Trắc và Trưng Nhị phất cờ khởi nghĩa, đánh đuổi Thái thú Tô Định,
+          giành lại độc lập cho 65 thành trì chỉ trong thời gian ngắn — lần đầu tiên người Việt tự đứng
+          lên giành lại chủ quyền sau khi mất nước. Dù chỉ tồn tại ba năm trước khi bị Mã Viện đàn áp,
+          cuộc khởi nghĩa đã khắc sâu tinh thần quật cường vào ký ức dân tộc.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Cuộc khởi nghĩa giành độc lập đầu tiên trong lịch sử Việt Nam, do phụ nữ lãnh đạo — hình
+            ảnh Hai Bà Trưng cưỡi voi ra trận trở thành biểu tượng bất diệt cho tinh thần bất khuất.</p>
+          </div>
+          <div class="era-cta">
+            <a href="chuong3-bac-thuoc-1.html">📖 Chương III — Ngọn lửa Hai Bà Trưng</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot done"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">544 – 938 <span class="era-badge done">✓ Đã có chương</span></div>
+          <h2>Vạn Xuân của Lý Nam Đế · Bắc thuộc lần thứ ba</h2>
+          <p class="era-desc">Lý Bí xưng đế, lập nước Vạn Xuân (544) với khát vọng "vạn mùa xuân"
+          trường tồn, dù sau đó lại rơi vào ách đô hộ nhà Tùy, Đường. Trải qua nhiều cuộc khởi nghĩa của
+          Mai Thúc Loan, Phùng Hưng…, người Việt không ngừng tìm đường thoát khỏi vòng cương tỏa phương
+          Bắc, cho đến khi thời cơ chín muồi vào cuối thế kỷ 10.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Chiến thắng Bạch Đằng năm 938 của Ngô Quyền — dùng cọc gỗ đóng ngầm đánh tan quân Nam
+            Hán — chính thức chấm dứt hơn một nghìn năm Bắc thuộc.</p>
+          </div>
+          <div class="era-cta">
+            <a href="chuong4-van-xuan.html">📖 Chương IV — Bà Triệu, Vạn Xuân</a>
+            <a href="chuong5-bach-dang.html">📖 Chương V — Bạch Đằng 938</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot done"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">938 – 1009 <span class="era-badge done">✓ Đã có chương</span></div>
+          <h2>Ngô · Đinh · Tiền Lê — Buổi đầu tự chủ</h2>
+          <p class="era-desc">Sau chiến thắng Bạch Đằng, Ngô Quyền xưng vương nhưng đất nước sớm rơi
+          vào loạn 12 sứ quân. Đinh Bộ Lĩnh dẹp loạn, thống nhất giang sơn, lên ngôi Hoàng đế, đặt quốc
+          hiệu Đại Cồ Việt — lần đầu tiên khẳng định vị thế ngang hàng với các vương triều phương Bắc.
+          Nhà Tiền Lê nối tiếp, đánh bại quân Tống xâm lược năm 981.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Đinh Bộ Lĩnh dẹp yên loạn 12 sứ quân và lập quốc hiệu Đại Cồ Việt (968) — đặt nền móng
+            thể chế quân chủ tập quyền đầu tiên của người Việt sau ngàn năm Bắc thuộc.</p>
+          </div>
+          <div class="era-cta">
+            <a href="chuong6-dai-co-viet.html">📖 Chương VI — Đại Cồ Việt</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot done"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1009 – 1225 <span class="era-badge done">✓ Đã có chương</span></div>
+          <h2>Nhà Lý — Thăng Long dựng nghiệp</h2>
+          <p class="era-desc">Lý Công Uẩn lên ngôi, dời đô từ Hoa Lư ra thành Đại La, đổi tên thành
+          Thăng Long — "rồng bay lên". Đây là triều đại đặt nền móng Phật giáo hưng thịnh, xây Văn Miếu
+          – Quốc Tử Giám, và đánh bại cuộc xâm lược của nhà Tống bằng phòng tuyến sông Như Nguyệt.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Chiếu dời đô năm 1010 định hình trung tâm chính trị – văn hóa Việt Nam suốt hơn nghìn năm
+            sau; bài thơ thần "Nam quốc sơn hà" được xem là bản tuyên ngôn độc lập đầu tiên của dân tộc.</p>
+          </div>
+          <div class="era-cta">
+            <a href="chuong7-nha-ly.html">📖 Chương VII — Thăng Long dựng nghiệp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1225 – 1400 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Nhà Trần — Ba lần thắng Nguyên Mông</h2>
+          <p class="era-desc">Nhà Trần kế thừa nhà Lý, phát triển kinh tế, quân sự và văn hóa rực rỡ.
+          Đây cũng là triều đại đối mặt với thử thách sinh tử: đế quốc Mông – Nguyên hùng mạnh nhất thời
+          bấy giờ ba lần đưa quân xâm lược Đại Việt vào các năm 1258, 1285 và 1288.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Hội nghị Diên Hồng và chiến thắng Bạch Đằng lần thứ hai (1288) trở thành đỉnh cao của
+            tinh thần "toàn dân đánh giặc", đánh bại đế chế từng chinh phục gần trọn lục địa Á – Âu.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1400 – 1428 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Nhà Hồ · Minh thuộc · Khởi nghĩa Lam Sơn</h2>
+          <p class="era-desc">Hồ Quý Ly cải cách nhưng nhanh chóng để mất nước vào tay nhà Minh, mở ra
+          20 năm đô hộ hà khắc. Từ núi rừng Lam Sơn, Lê Lợi cùng Nguyễn Trãi dựng cờ khởi nghĩa, kiên
+          trì kháng chiến trường kỳ suốt 10 năm để giành lại giang sơn.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Bình Ngô đại cáo (1428) — áng "thiên cổ hùng văn" — bản tuyên ngôn độc lập thứ hai, đúc
+            kết triết lý nhân nghĩa và chủ quyền dân tộc một cách sâu sắc.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1428 – 1527 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Nhà Lê sơ — Thời hoàng kim pháp trị</h2>
+          <p class="era-desc">Lê Lợi lập nên nhà Lê, đến đời Lê Thánh Tông đất nước bước vào giai đoạn
+          cực thịnh về mọi mặt: hành chính, giáo dục, quân sự và mở mang lãnh thổ về phía Nam qua các
+          cuộc chinh phạt Chiêm Thành.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Bộ luật Hồng Đức — bộ luật tiến bộ bậc nhất Đông Nam Á thời trung đại, với những điều
+            khoản bảo vệ quyền lợi phụ nữ và tài sản hiếm thấy đương thời.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1527 – 1789 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Nam – Bắc triều · Trịnh – Nguyễn phân tranh</h2>
+          <p class="era-desc">Sau khi nhà Mạc cướp ngôi nhà Lê, đất nước rơi vào cảnh chia cắt kéo dài:
+          Nam triều – Bắc triều, rồi đến thế đối đầu Trịnh (Đàng Ngoài) – Nguyễn (Đàng Trong) suốt hơn
+          200 năm với ranh giới sông Gianh.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Công cuộc "Nam tiến" của các chúa Nguyễn — khai khẩn vùng đất phương Nam — định hình trọn
+            vẹn hình hài lãnh thổ chữ S mà Việt Nam có ngày nay.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1771 – 1802 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Nhà Tây Sơn — Áo vải cờ đào</h2>
+          <p class="era-desc">Ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ dấy binh từ ấp Tây Sơn, lần
+          lượt đánh đổ cả chúa Nguyễn, chúa Trịnh, thống nhất đất nước sau hơn hai thế kỷ chia cắt, rồi
+          đối mặt cùng lúc với quân Xiêm ở phía Nam và quân Thanh ở phía Bắc.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Trận Ngọc Hồi – Đống Đa mùa xuân Kỷ Dậu (1789) — vua Quang Trung đại phá 29 vạn quân
+            Thanh chỉ trong vài ngày Tết, một trong những chiến công chớp nhoáng lừng lẫy nhất lịch sử.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1802 – 1945 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Nhà Nguyễn · Pháp thuộc · Cách mạng Tháng Tám</h2>
+          <p class="era-desc">Nguyễn Ánh lập nhà Nguyễn, đặt kinh đô tại Huế. Nhưng từ giữa thế kỷ 19,
+          thực dân Pháp nổ súng xâm lược (1858), từng bước áp đặt chế độ thuộc địa. Suốt 80 năm, hàng
+          loạt phong trào yêu nước nổi lên, cho đến khi Đảng Cộng sản Đông Dương lãnh đạo tổng khởi
+          nghĩa giành chính quyền.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Cách mạng Tháng Tám 1945 và Tuyên ngôn Độc lập ngày 2/9 khai sinh nước Việt Nam Dân chủ
+            Cộng hòa — chấm dứt chế độ quân chủ và ách thống trị thực dân.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1945 – 1954 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Kháng chiến chống thực dân Pháp</h2>
+          <p class="era-desc">Ngay sau ngày độc lập, thực dân Pháp quay lại xâm lược. Toàn quốc kháng
+          chiến bùng nổ (1946), quân và dân Việt Nam trải qua 9 năm trường kỳ, gian khổ ở khắp các
+          chiến trường Việt Bắc, Tây Bắc, Đồng bằng Bắc Bộ.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Chiến thắng Điện Biên Phủ (5/1954) — "lừng lẫy năm châu, chấn động địa cầu" — chấm dứt sự
+            hiện diện của thực dân Pháp tại Đông Dương.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div><div class="era-line"></div></div>
+        <div class="era-card">
+          <div class="era-period">1954 – 1975 <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Kháng chiến chống Mỹ · Thống nhất đất nước</h2>
+          <p class="era-desc">Đất nước tạm thời chia cắt hai miền theo vĩ tuyến 17. Cuộc kháng chiến
+          chống Mỹ kéo dài hai mươi mốt năm là một trong những cuộc chiến khốc liệt và kéo dài nhất thế
+          kỷ 20, với những mốc son như Tổng tiến công Mậu Thân 1968, Hiệp định Paris 1973.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Đại thắng mùa Xuân 1975, đỉnh điểm ngày 30/4, thống nhất trọn vẹn đất nước sau 21 năm
+            chia cắt.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-row reveal">
+        <div class="era-marker"><div class="era-dot"></div></div>
+        <div class="era-card">
+          <div class="era-period">1975 – nay <span class="era-badge soon">Sắp ra mắt</span></div>
+          <h2>Thống nhất · Đổi Mới · Việt Nam hội nhập</h2>
+          <p class="era-desc">Sau ngày thống nhất, đất nước trải qua giai đoạn tái thiết đầy khó khăn
+          với khủng hoảng kinh tế kéo dài và bao vây cấm vận. Bước ngoặt đến vào cuối thập niên 1980,
+          khi đường lối cải cách toàn diện được khởi xướng.</p>
+          <div class="era-highlight">
+            <span class="era-highlight-label">Dấu ấn thời đại</span>
+            <p>Đại hội Đảng lần thứ VI (1986) khởi xướng công cuộc Đổi Mới — đưa Việt Nam từng bước hội
+            nhập sâu rộng vào cộng đồng quốc tế.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<audio id="bgAudio" src="Chopin-Nocturn.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="mark">"Tre già măng mọc"</div>
+  <div class="sub">Một thân tre — nhiều đốt nối liền — dòng sử Việt vẫn vươn thẳng qua nghìn năm biến động.</div>
+</footer>
+
+<script>
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold:0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  const bgAudio = document.getElementById('bgAudio');
+  const musicToggle = document.getElementById('musicToggle');
+  musicToggle.innerHTML = '<span class="note">♪</span> Nhạc';
+  musicToggle.addEventListener('click', () => {
+    if(bgAudio.paused){
+      bgAudio.play().then(() => {
+        musicToggle.classList.add('playing');
+        musicToggle.innerHTML = '<span class="note">♪</span> Đang phát';
+        showToast('Đang phát: Chopin — Nocturne');
+      }).catch(() => {
+        showToast('Không tìm thấy Chopin-Nocturn.mp3 — hãy đặt file này cùng thư mục với trang HTML');
+      });
+    } else {
+      bgAudio.pause();
+      musicToggle.classList.remove('playing');
+      musicToggle.innerHTML = '<span class="note">♪</span> Nhạc';
+    }
+  });
+
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    darkToggle.textContent = isDark ? '🌙 Dark' : '☀ Light';
+  });
+
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+</script>
+
+</body>
+</html>
